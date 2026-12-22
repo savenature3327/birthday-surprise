@@ -19,6 +19,7 @@ body.peach::before { opacity:1; }
 
 /* Banner, cake, balloon words */
 .bannar { filter:drop-shadow(0 0 14px #ffd27d); }
+/* .bannar { position:relative; z-index:100; } */
 .cake { filter:drop-shadow(0 0 22px rgba(255,210,125,.6)); }
 .balloons h4 { font-family:'Quicksand',sans-serif; font-weight:700; text-shadow:0 0 6px #fff,0 0 3px #fff; }
 
