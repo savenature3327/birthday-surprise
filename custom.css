@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap');
+
+/* Background: dark night, then dusk sky when lights turn on */
+body, body.peach, body.peach-after { background:#06041a !important; animation:none !important; min-height:100vh; font-family:'Quicksand',sans-serif; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; opacity:0; transition:opacity 4s;
+  background:linear-gradient(160deg,#140c33,#3a2466,#7a3b72,#2a1b55); background-size:300% 300%; animation:sky 16s ease infinite; }
+body.peach::before { opacity:1; }
+@keyframes sky { 0%,100%{background-position:0 0} 50%{background-position:100% 100%} }
+
+/* Message text */
+.message p { font-family:'Dancing Script',cursive; font-size:clamp(30px,6vw,52px); line-height:1.4; text-transform:none;
+  color:#fff6e9; text-shadow:0 0 12px #ff9ec4, 0 2px 4px #000; padding:0 12px; }
+
+/* Buttons */
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  font-family:'Quicksand',sans-serif; text-transform:none; font-size:17px; padding:12px 26px; border:0; border-radius:40px;
+  color:#2a1238; background:linear-gradient(90deg,#ffd27d,#ff9ec4); white-space:normal; max-width:90vw; animation:pulse 1.8s infinite; }
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(255,158,196,.8)} 100%{box-shadow:0 0 0 18px rgba(255,158,196,0)} }
+
+/* Banner, cake, balloon words */
+.bannar { filter:drop-shadow(0 0 14px #ffd27d); }
+.cake { filter:drop-shadow(0 0 22px rgba(255,210,125,.6)); }
+.balloons h4 { font-family:'Quicksand',sans-serif; font-weight:700; text-shadow:0 0 6px #fff,0 0 3px #fff; }
+
+/* Extra animations */
+.star, .bit { position:fixed; pointer-events:none; }
+.star { width:3px; height:3px; border-radius:50%; background:#fff; z-index:-1; animation:twinkle 3s infinite; }
+@keyframes twinkle { 50%{opacity:.15; transform:scale(2)} }
+.bit { top:-30px; z-index:10000; animation:fall linear forwards; }
+@keyframes fall { to{transform:translate(40px,110vh) rotate(540deg)} }
+
+/* Phones */
+@media (max-width:767px) {
+  .message { margin-top:110px; }
+  .btn-primary { font-size:15px; }
+  .balloons { width:13vw; height:24vw; background-size:100% 100%; }
+  .balloons h4 { font-size:3vw; }
+  #b11,#b22,#b33,#b44,#b55,#b66,#b77 { top:150px !important; }
+  #b11{left:1vw !important} #b22{left:15vw !important} #b33{left:29vw !important} #b44{left:43vw !important}
+  #b55{left:57vw !important} #b66{left:71vw !important} #b77{left:85vw !important}
+}
+@media (prefers-reduced-motion:reduce) { body::before,.star,.btn-primary{animation:none !important} }
